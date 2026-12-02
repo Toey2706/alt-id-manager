@@ -1,0 +1,167 @@
+import "@testing-library/jest-dom/vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+
+vi.mock("../../store", async () => (await import("../../test-utils/renderWithStore")).storeModuleMock());
+vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
+vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
+vi.mock("../../hooks/usePrompt", async () => (await import("../../test-utils/promptMocks")).promptModuleMock());
+// A build grátis: suporte não é PRO, o botão aparece e funciona igual.
+vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+
+import { SessionPage } from "../pages/SessionPage";
+import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { makeAccount, makePlatformCapabilities, renderWithStore } from "../../test-utils/renderWithStore";
+import { resetPromptMocks } from "../../test-utils/promptMocks";
+import { invokeMock, resetTauriMocks, setInvokeMap } from "../../test-utils/tauriMocks";
+import { reportProblemFixture } from "../../utils/reportProblem.fixture";
+
+const ACCOUNTS = [makeAccount({ UserID: 10, Username: "alpha" }), makeAccount({ UserID: 20, Username: "bravo" })];
+const SAVED = "C:/Users/someone/AppData/Local/Roblox Account Manager/logs/multialt-report-2026-11-15_14-05-07.txt";
+
+let writeText: ReturnType<typeof vi.fn>;
+
+function renderFree() {
+  return renderWithStore(<SessionPage active onLeave={vi.fn()} />, {
+    accounts: ACCOUNTS,
+    launchQueue: null,
+    launchedByProgram: new Set<number>(),
+    platformCapabilities: makePlatformCapabilities(),
+  });
+}
+
+beforeEach(() => {
+  resetTauriMocks();
+  resetPromptMocks();
+  vi.mocked(openUpgradeDialog).mockClear();
+  writeText = vi.fn(async () => undefined);
+  Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+  setInvokeMap({
+    get_nexus_accounts: [],
+    get_problem_report: reportProblemFixture(undefined, true),
+    save_problem_report: SAVED,
+  });
+});
+afterEach(cleanup);
+
+describe("Report a problem in the free build", () => {
+  it("the Session page has the button, unlocked and outside any blurred area", () => {
+    renderFree();
+    const button = screen.getByTestId("report-problem-button");
+    expect(button).toBeEnabled();
+    expect(button).toHaveAccessibleName("Report a problem");
+    expect(button.closest("[inert]")).toBeNull();
+    expect(button.closest("[aria-hidden='true']")).toBeNull();
+    expect(within(button).queryByTestId(/pro-badge/)).toBeNull();
+  });
+
+  it("one click saves the full report, copies the short one and says reconnect is a PRO feature", async () => {
+    renderFree();
+    await userEvent.click(screen.getByTestId("report-problem-button"));
+    const dialog = await screen.findByTestId("report-problem-dialog");
+    await waitFor(() => expect(within(dialog).getByTestId("report-problem-status")).toHaveTextContent(/^Copied\./));
+
+    const saved = invokeMock.mock.calls.find(([cmd]) => cmd === "save_problem_report");
+    const full = (saved?.[1] as { text: string }).text;
+    expect(full).toContain("free build (standard), no PRO");
+    expect(full).toContain("Not attempted: automatic reconnect is a Alt ID Manager PRO feature");
+    expect(full).toContain("Roblox log around the drop (redacted):");
+
+    expect(writeText).toHaveBeenCalledTimes(1);
+    const short = writeText.mock.calls[0][0] as string;
+    expect(short).toContain("Auto-reconnect: not available (PRO feature");
+    expect(short).toContain("multialt-report-2026-11-15_14-05-07.txt (attach it)");
+    expect(within(dialog).getByTestId("report-problem-preview")).toHaveValue(short);
+    expect(within(dialog).getByTestId("report-problem-file")).toHaveTextContent("multialt-report-2026-11-15_14-05-07.txt");
+    // Nada de upgrade: não é função paga.
+    expect(openUpgradeDialog).not.toHaveBeenCalled();
+
+    await userEvent.click(within(dialog).getByTestId("report-problem-open-folder"));
+    expect(invokeMock).toHaveBeenCalledWith("open_problem_report_folder", { path: SAVED });
+  });
+
+  it("when the clipboard refuses, it says to copy by hand and the text is still there", async () => {
+    writeText.mockRejectedValue(new Error("denied"));
+    renderFree();
+    await userEvent.click(screen.getByTestId("report-problem-button"));
+    const dialog = await screen.findByTestId("report-problem-dialog");
+    await waitFor(() =>
+      expect(within(dialog).getByTestId("report-problem-status")).toHaveTextContent("Could not copy automatically")
+    );
+    expect((within(dialog).getByTestId("report-problem-preview") as HTMLTextAreaElement).value).toContain(
+      "Alt ID Manager problem report"
+    );
+  });
+
+  it("the Drop report tab stays locked, but the button is still there", async () => {
+    renderFree();
+    await userEvent.click(screen.getByRole("tab", { name: /Drop report/ }));
+    expect(screen.getByTestId("report-problem-button")).toBeEnabled();
+  });
+});
+
+describe("Roblox logs in Report a problem", () => {
+  const ZIP = "C:/Users/someone/AppData/Local/Roblox Account Manager/logs/multialt-roblox-logs-2026-11-29_01-02-03.zip";
+
+  async function openDialog() {
+    renderFree();
+    await userEvent.click(screen.getByTestId("report-problem-button"));
+    return within(await screen.findByTestId("report-problem-dialog")).getByTestId("roblox-logs-export");
+  }
+
+  it("saves the cleaned logs by default, names the file and opens its folder", async () => {
+    setInvokeMap({
+      get_nexus_accounts: [],
+      get_problem_report: reportProblemFixture(undefined, true),
+      save_problem_report: SAVED,
+      export_roblox_logs: { path: ZIP, files: 4 },
+    });
+    const box = await openDialog();
+    expect(within(box).getByTestId("roblox-logs-redact")).toBeChecked();
+    await userEvent.click(within(box).getByTestId("roblox-logs-save"));
+    await waitFor(() =>
+      expect(within(box).getByTestId("roblox-logs-saved")).toHaveTextContent(
+        "Saved 4 logs to multialt-roblox-logs-2026-11-29_01-02-03.zip. Attach that file in the Alt ID Manager Discord."
+      )
+    );
+    expect(invokeMock.mock.calls.find(([cmd]) => cmd === "export_roblox_logs")?.[1]).toEqual({ redact: true });
+    expect(within(box).queryByTestId("roblox-logs-raw-warning")).toBeNull();
+    await userEvent.click(within(box).getByTestId("roblox-logs-open-folder"));
+    expect(invokeMock.mock.calls.find(([cmd, args]) => cmd === "open_problem_report_folder" && (args as { path: string }).path === ZIP)).toBeTruthy();
+  });
+
+  it("with the cleaning off it asks for the raw logs and warns what the file has", async () => {
+    setInvokeMap({
+      get_nexus_accounts: [],
+      get_problem_report: reportProblemFixture(undefined, true),
+      save_problem_report: SAVED,
+      export_roblox_logs: { path: ZIP, files: 1 },
+    });
+    const box = await openDialog();
+    await userEvent.click(within(box).getByTestId("roblox-logs-redact"));
+    await userEvent.click(within(box).getByTestId("roblox-logs-save"));
+    await waitFor(() => expect(within(box).getByTestId("roblox-logs-raw-warning")).toBeInTheDocument());
+    expect(invokeMock.mock.calls.find(([cmd]) => cmd === "export_roblox_logs")?.[1]).toEqual({ redact: false });
+  });
+
+  it("says why when there is nothing to save", async () => {
+    setInvokeMap({
+      get_nexus_accounts: [],
+      get_problem_report: reportProblemFixture(undefined, true),
+      save_problem_report: SAVED,
+      export_roblox_logs: () => {
+        throw "No Roblox log from the last 24 hours was found.";
+      },
+    });
+    const box = await openDialog();
+    await userEvent.click(within(box).getByTestId("roblox-logs-save"));
+    await waitFor(() =>
+      expect(within(box).getByTestId("roblox-logs-error")).toHaveTextContent(
+        "Could not save the Roblox logs: No Roblox log from the last 24 hours was found."
+      )
+    );
+    expect(within(box).getByTestId("roblox-logs-save")).toBeEnabled();
+  });
+});

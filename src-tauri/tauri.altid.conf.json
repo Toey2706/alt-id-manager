@@ -1,0 +1,47 @@
+{
+  "productName": "Alt ID Manager",
+  "mainBinaryName": "alt-id-manager",
+  "version": "1.0.0",
+  "identifier": "local.altidmanager.app",
+  "app": {
+    "windows": [
+      {
+        "title": "Alt ID Manager",
+        "width": 1100,
+        "height": 700,
+        "minWidth": 750,
+        "minHeight": 450,
+        "decorations": false,
+        "dragDropEnabled": false
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "createUpdaterArtifacts": true,
+    "publisher": "Alt ID Manager (fork of MultiAlt, GPL-3.0)",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "perMachine"
+      },
+      "allowDowngrades": true
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQyMEEwMzY3QjZFNEI0NkQKUldSdHRPUzJad01LMHJBS2VXNFJhNmJJK3NPaUFXNDlxelZwRGRGT2FnQ0c2c1V4NC9yVEZWM1UK",
+      "endpoints": [
+        "https://github.com/Toey2706/alt-id-manager/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

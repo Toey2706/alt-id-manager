@@ -1,0 +1,22 @@
+{
+  "productName": "MultiAlt Free Local",
+  "version": "3.0.1",
+  "identifier": "local.multialt.free",
+  "app": {
+    "windows": [
+      {
+        "title": "MultiAlt Free Local",
+        "width": 1100,
+        "height": 700,
+        "minWidth": 750,
+        "minHeight": 450,
+        "decorations": false,
+        "dragDropEnabled": false
+      }
+    ]
+  },
+  "bundle": {
+    "active": false,
+    "createUpdaterArtifacts": false
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "ar": {
+    "Show": "إظهار",
+    "Quit": "إنهاء",
+    "Launch preset": "تشغيل إعداد مسبق",
+    "No presets": "لا إعدادات مسبقة",
+    "Unlock Alt ID Manager first": "افتح قفل Alt ID Manager أولًا"
+  },
+  "de": {
+    "Show": "Anzeigen",
+    "Quit": "Beenden",
+    "Launch preset": "Start-Preset",
+    "No presets": "Keine Presets",
+    "Unlock Alt ID Manager first": "Entsperre zuerst Alt ID Manager"
+  },
+  "es": {
+    "Show": "Mostrar",
+    "Quit": "Salir",
+    "Launch preset": "Abrir preset",
+    "No presets": "Ningún preset",
+    "Unlock Alt ID Manager first": "Desbloquea Alt ID Manager primero"
+  },
+  "fil": {
+    "Show": "Ipakita",
+    "Quit": "Lumabas",
+    "Launch preset": "Launch preset",
+    "No presets": "Walang preset",
+    "Unlock Alt ID Manager first": "I-unlock muna ang Alt ID Manager"
+  },
+  "fr": {
+    "Show": "Afficher",
+    "Quit": "Quitter",
+    "Launch preset": "Lancer le préréglage",
+    "No presets": "Aucun préréglage",
+    "Unlock Alt ID Manager first": "Déverrouillez d'abord Alt ID Manager"
+  },
+  "hi": {
+    "Show": "दिखाएँ",
+    "Quit": "बाहर निकलें",
+    "Launch preset": "प्रीसेट लॉन्च करें",
+    "No presets": "कोई प्रीसेट नहीं",
+    "Unlock Alt ID Manager first": "पहले Alt ID Manager अनलॉक करें"
+  },
+  "id": {
+    "Show": "Tampilkan",
+    "Quit": "Keluar",
+    "Launch preset": "Preset peluncuran",
+    "No presets": "Tidak ada preset",
+    "Unlock Alt ID Manager first": "Buka kunci Alt ID Manager dulu"
+  },
+  "it": {
+    "Show": "Mostra",
+    "Quit": "Esci",
+    "Launch preset": "Preset di avvio",
+    "No presets": "Nessun preset",
+    "Unlock Alt ID Manager first": "Sblocca prima Alt ID Manager"
+  },
+  "ja": {
+    "Show": "表示",
+    "Quit": "終了",
+    "Launch preset": "起動プリセット",
+    "No presets": "プリセットなし",
+    "Unlock Alt ID Manager first": "先にAlt ID Manager のロックを解除してください"
+  },
+  "ko": {
+    "Show": "표시",
+    "Quit": "종료",
+    "Launch preset": "프리셋 실행",
+    "No presets": "프리셋 없음",
+    "Unlock Alt ID Manager first": "먼저 Alt ID Manager 잠금을 해제하세요"
+  },
+  "pl": {
+    "Show": "Pokaż",
+    "Quit": "Zakończ",
+    "Launch preset": "Uruchom preset",
+    "No presets": "Brak presetów",
+    "Unlock Alt ID Manager first": "Najpierw odblokuj Alt ID Manager"
+  },
+  "pt": {
+    "Show": "Mostrar",
+    "Quit": "Sair",
+    "Launch preset": "Abrir preset",
+    "No presets": "Nenhum preset",
+    "Unlock Alt ID Manager first": "Destranque o Alt ID Manager primeiro"
+  },
+  "ru": {
+    "Show": "Показать",
+    "Quit": "Выйти",
+    "Launch preset": "Пресет запуска",
+    "No presets": "Нет пресетов",
+    "Unlock Alt ID Manager first": "Сначала разблокируйте Alt ID Manager"
+  },
+  "th": {
+    "Show": "แสดง",
+    "Quit": "ออก",
+    "Launch preset": "พรีเซ็ตการเปิด",
+    "No presets": "ไม่มีพรีเซ็ต",
+    "Unlock Alt ID Manager first": "ปลดล็อก Alt ID Manager ก่อน"
+  },
+  "tr": {
+    "Show": "Göster",
+    "Quit": "Çık",
+    "Launch preset": "Başlatma ön ayarı",
+    "No presets": "Ön ayar yok",
+    "Unlock Alt ID Manager first": "Önce Alt ID Manager'in kilidini aç"
+  },
+  "uk": {
+    "Show": "Показати",
+    "Quit": "Вийти",
+    "Launch preset": "Запустити пресет",
+    "No presets": "Пресетів немає",
+    "Unlock Alt ID Manager first": "Спочатку розблокуйте Alt ID Manager"
+  },
+  "vi": {
+    "Show": "Hiện",
+    "Quit": "Thoát",
+    "Launch preset": "Khởi chạy preset",
+    "No presets": "Không có preset",
+    "Unlock Alt ID Manager first": "Hãy mở khóa Alt ID Manager trước"
+  },
+  "zh": {
+    "Show": "显示",
+    "Quit": "退出",
+    "Launch preset": "启动预设",
+    "No presets": "没有预设",
+    "Unlock Alt ID Manager first": "请先解锁 Alt ID Manager"
+  },
+  "zh-TW": {
+    "Show": "顯示",
+    "Quit": "結束",
+    "Launch preset": "啟動預設組",
+    "No presets": "沒有預設組",
+    "Unlock Alt ID Manager first": "請先解鎖 Alt ID Manager"
+  }
+}
