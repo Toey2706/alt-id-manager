@@ -7,6 +7,10 @@ import { LiveList } from "./rejoin/RejoinLive";
 import { formatCountdown, formatDueTime } from "./rejoin/rejoinShared";
 import { useRejoinController, type RejoinTabOptions, type RejoinController } from "./rejoin/useRejoinController";
 import { formatAfkIntervalSeconds } from "./afkInterval";
+import { FORK_FEATURES } from "../../fork/flags";
+import { forkTourText } from "../../fork/forkTours";
+import i18n from "../../i18n";
+import { useStore } from "../../store";
 
 /**
  * Aba Auto Rejoin do Modo AFK: o ciclo que fecha e reabre o cliente das contas
@@ -155,8 +159,12 @@ function SettingsPanel({ ctl }: { ctl: RejoinController }) {
 }
 
 /** Rodando: o ciclo como está, só leitura. Para mudar, desliga. */
-function CyclePanel({ ctl }: { ctl: RejoinController }) {
+export function CyclePanel({ ctl }: { ctl: RejoinController }) {
   const { t } = ctl;
+  // Alt ID Manager: with "Only after a drop" there is no timed rejoin to show.
+  const store = useStore();
+  const dropOnly = FORK_FEATURES && store.settings?.General?.BottingRejoinOnlyAfterDrop === "true";
+  const ft = (text: string) => forkTourText(text, i18n.language) ?? t(text);
   const game = ctl.runningGame;
   const every = formatAfkIntervalSeconds(ctl.intervalMinutes * 60);
   return (
@@ -175,6 +183,12 @@ function CyclePanel({ ctl }: { ctl: RejoinController }) {
             )
           }
         />
+        {dropOnly ? (
+          <PanelRow
+            label={ft("Only after a drop")}
+            control={<span className="text-[12.5px]">{ft("On")}</span>}
+          />
+        ) : (
         <PanelRow
           label={t("Rejoin every")}
           control={
@@ -188,6 +202,7 @@ function CyclePanel({ ctl }: { ctl: RejoinController }) {
             </span>
           }
         />
+        )}
         <PanelRow
           label={t("Time between launches")}
           control={<span className="text-[12.5px] tabular-nums">{formatAfkIntervalSeconds(ctl.launchDelaySeconds)}</span>}

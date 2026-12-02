@@ -8,6 +8,7 @@ vi.mock("@tauri-apps/api/core", async () => (await import("../../../test-utils/t
 vi.mock("../../../fork/flags", () => ({ FORK_FEATURES: true, forkImplements: () => true }));
 
 import { TimingCard } from "./RejoinConfig";
+import { CyclePanel } from "../RejoinTab";
 import { renderWithStore } from "../../../test-utils/renderWithStore";
 
 afterEach(cleanup);
@@ -47,5 +48,15 @@ describe("Auto Rejoin: Only after a drop", () => {
     expect(screen.queryByText("Rejoin every")).toBeNull();
     await userEvent.click(toggle);
     expect(store.updateSetting).toHaveBeenCalledWith("General", "BottingRejoinOnlyAfterDrop", "false");
+  });
+
+  it("the running cycle shows Only after a drop instead of the interval", () => {
+    const running = { ...(ctl() as object), t: (s: string) => s, runningGame: null, status: null, nextRejoinAtMs: null, nowMs: 0 } as never;
+    renderWithStore(<CyclePanel ctl={running} />, { settings: { General: { BottingRejoinOnlyAfterDrop: "true" } } as never });
+    expect(screen.getByText("Only after a drop")).toBeInTheDocument();
+    expect(screen.queryByText("Rejoin every")).toBeNull();
+    cleanup();
+    renderWithStore(<CyclePanel ctl={running} />, { settings: { General: {} } as never });
+    expect(screen.getByText("Rejoin every")).toBeInTheDocument();
   });
 });

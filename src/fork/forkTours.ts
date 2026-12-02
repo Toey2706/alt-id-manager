@@ -122,6 +122,7 @@ export const FORK_TOUR_TH: Record<string, string> = {
   "Turn on Only after a drop and Auto Rejoin stops reopening games on a timer. Open windows keep playing; an account is rejoined only when it drops or Roblox closes.":
     "เปิด \"เฉพาะตอนหลุด\" แล้ว Auto Rejoin จะเลิกปิด-เปิดเกมตามรอบเวลา หน้าต่างที่เปิดอยู่เล่นต่อได้ และจะเข้าเกมใหม่เฉพาะบัญชีที่หลุดหรือ Roblox ปิดไป",
   "Only after a drop": "เฉพาะตอนหลุด",
+  "On": "เปิด",
   "Keeps existing clients open and rejoins when a connection fails or the client crashes.":
     "เปิดหน้าต่างเกมที่มีอยู่ค้างไว้ และเข้าเกมใหม่เมื่อการเชื่อมต่อหลุดหรือเกมแครช",
   "Applies the next time you turn on Auto Rejoin. Clients of other accounts are never touched.":
