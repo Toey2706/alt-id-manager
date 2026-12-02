@@ -29,6 +29,8 @@ function harnessModule(name: string): string {
  */
 function testBuildLabel(): string {
   if (process.env.GITHUB_ACTIONS) return "";
+  // Alt ID Manager builds show their own version (tauri.altid.conf.json) via getVersion().
+  if (process.env.VITE_FORK_FEATURES === "true") return "";
   const git = (args: string) =>
     execSync(`git ${args}`, { windowsHide: true, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
   try {
