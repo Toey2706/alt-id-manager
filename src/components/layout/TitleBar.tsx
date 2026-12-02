@@ -6,6 +6,7 @@ import { getVersion } from "@tauri-apps/api/app";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { IS_PRO_BUILD } from "../../pro/edition";
 import { REPO_URL } from "../../repo";
+import { FORK_FEATURES } from "../../fork/flags";
 import { TEST_BUILD_LABEL, titleVersion } from "../../buildInfo";
 import { Tooltip } from "../ui/Tooltip";
 import { AppMark } from "./AppMark";
@@ -144,7 +145,7 @@ export function TitleBar({
 
   const openRepository = () => {
     invoke("open_repo_url").catch(() => {
-      window.open(REPO_URL, "_blank");
+      window.open(FORK_FEATURES ? "https://github.com/Toey2706/alt-id-manager" : REPO_URL, "_blank");
     });
   };
 

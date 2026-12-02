@@ -335,7 +335,16 @@ pub(crate) fn open_url_in_browser(url: &str) -> Result<(), String> {
 
 #[tauri::command]
 fn open_repo_url() -> Result<(), String> {
-    open_url_in_browser(REPO_URL)
+    open_url_in_browser(title_bar_repo_url())
+}
+
+/// The title bar's GitHub button. Alt ID Manager opens its own repository.
+fn title_bar_repo_url() -> &'static str {
+    if cfg!(feature = "altid") {
+        "https://github.com/Toey2706/alt-id-manager"
+    } else {
+        REPO_URL
+    }
 }
 
 #[tauri::command]
@@ -440,6 +449,17 @@ mod services_command_tests {
         );
         for other in ["Bug", "", "https://evil.example", "bug&calc"] {
             assert_eq!(feedback_form_url(other), Err(format!("Unknown feedback kind: {other}")));
+        }
+    }
+
+    #[test]
+    fn title_bar_button_opens_this_builds_repository() {
+        let url = title_bar_repo_url();
+        assert!(url_is_safe_to_open(url));
+        if cfg!(feature = "altid") {
+            assert_eq!(url, "https://github.com/Toey2706/alt-id-manager");
+        } else {
+            assert_eq!(url, REPO_URL);
         }
     }
 
