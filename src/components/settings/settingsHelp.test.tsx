@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useEffect, type ReactNode } from "react";
 
 vi.mock("../../store", async () => (await import("../../test-utils/renderWithStore")).storeModuleMock());
@@ -20,7 +20,7 @@ import { OptimizationTab as OptTab } from "./OptimizationTab";
 import { GeneratorTab } from "./GeneratorTab";
 import { useSettings, type UseSettingsReturn } from "../../hooks/useSettings";
 import { setStore } from "../../test-utils/renderWithStore";
-import { resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
+import { invokeMock, resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
 import type { PlatformCapabilities } from "../../types";
 import i18n from "../../i18n";
 
@@ -163,6 +163,20 @@ describe("Launch and Accounts explain what the fields do (ex-Misc)", () => {
         "How often the online status of every account is re-checked. Needs Show Presence on, and never runs faster than every 30 seconds."
       )
     ).toBeInTheDocument();
+  });
+
+  it("keeps the security helper opt-in and saves enabling and disabling it", async () => {
+    renderTab((s) => <AccountsTab s={s} />);
+    const toggle = await screen.findByRole("switch", { name: "Automatically hold the security button" });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(toggle);
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledWith("update_setting", {
+      section: "General", key: "AutoSecurityHold", value: "true",
+    }));
+    fireEvent.click(toggle);
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledWith("update_setting", {
+      section: "General", key: "AutoSecurityHold", value: "false",
+    }));
   });
 });
 

@@ -4728,5 +4728,12 @@
   "Recorded in": "Aufgenommen in",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "Wähle dies, wenn das Roblox-Fenster beim Aufnehmen den ganzen Monitor ausgefüllt hat (Vollbild). Es muss kein Konto geöffnet sein: Welche Konten sie abspielen, wählst du danach.",
   "Saved VIP links": "Gespeicherte VIP-Links",
-  "Saving a link here also adds this game to your Favorites.": "Wenn du hier einen Link speicherst, kommt dieses Spiel auch in deine Favoriten."
+  "Saving a link here also adds this game to your Favorites.": "Wenn du hier einen Link speicherst, kommt dieses Spiel auch in deine Favoriten.",
+  "Player security prompt": "Sicherheitsabfrage im Player",
+  "Automatically hold the security button": "Sicherheitsschaltfläche automatisch gedrückt halten",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "Experimentell: erkennt die englische Abfrage Press and hold in Roblox-Fenstern dieser App. Holt das Fenster nach vorne und hält die Maustaste gedrückt. Ein Fensterwechsel bricht ab. Ein Versuch pro Abfrage; bei Bedarf manuell abschließen oder aus- und einschalten.",
+  "Security button hold time": "Haltedauer der Sicherheitsschaltfläche",
+  "Press-and-hold prompt detected; holding the button...": "Abfrage zum Gedrückthalten erkannt; Schaltfläche wird gehalten...",
+  "Press-and-hold stopped: {{reason}}": "Gedrückthalten beendet: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "Maustaste losgelassen. Falls die Abfrage bleibt, manuell abschließen oder den Helfer aus- und einschalten."
 }

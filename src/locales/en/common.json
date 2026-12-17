@@ -4786,5 +4786,12 @@
   "Recorded in": "Recorded in",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.",
   "Saved VIP links": "Saved VIP links",
-  "Saving a link here also adds this game to your Favorites.": "Saving a link here also adds this game to your Favorites."
+  "Saving a link here also adds this game to your Favorites.": "Saving a link here also adds this game to your Favorites.",
+  "Player security prompt": "Player security prompt",
+  "Automatically hold the security button": "Automatically hold the security button",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.",
+  "Security button hold time": "Security button hold time",
+  "Press-and-hold prompt detected; holding the button...": "Press-and-hold prompt detected; holding the button...",
+  "Press-and-hold stopped: {{reason}}": "Press-and-hold stopped: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry."
 }

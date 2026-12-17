@@ -315,6 +315,81 @@ pub fn click_afk_point(hwnd: HWND, point: crate::AfkPoint, hold_ms: u64) -> Resu
     click_point_with_plan(hwnd, point, hold_ms, true)
 }
 
+/// One bounded hold, with no preliminary focus click. The caller has matched
+/// the security prompt twice and owns the shared AFK input lock. Focus changes
+/// and disabling the setting cancel the hold; release is always attempted.
+pub fn hold_security_point(
+    hwnd: HWND,
+    point: crate::AfkPoint,
+    hold_ms: u64,
+    mut enabled: impl FnMut() -> bool,
+) -> Result<(), String> {
+    if !window_exists(hwnd) || get_foreground_hwnd() != hwnd || !enabled() {
+        return Err("The Roblox window is no longer active".into());
+    }
+    let rect = client_rect_on_screen(hwnd).ok_or("The window has no game area")?;
+    if !point.x_pct.is_finite() || !point.y_pct.is_finite()
+        || !(0.0..=100.0).contains(&point.x_pct) || !(0.0..=100.0).contains(&point.y_pct)
+    { return Err("Invalid hold position".into()); }
+    let (x, y) = crate::afk_point_to_pixel(rect, point).ok_or("Invalid hold position")?;
+    let desktop = virtual_desktop().ok_or("Could not read the screen size")?;
+    let back = cursor_position();
+    let _app_move = crate::app_cursor_move();
+    let (nx, ny) = crate::afk_absolute_input(x, y, desktop);
+    let point_uncovered = || unsafe {
+        use windows_sys::Win32::UI::WindowsAndMessaging::{GetAncestor, WindowFromPoint, GA_ROOT};
+        GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) == hwnd
+    };
+    if !point_uncovered() { return Err("The security button is covered by another window".into()); }
+    let moved = send_mouse(nx, ny, MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK);
+    let mut release = SecurityMouseRelease(false);
+    let mut result = if moved && get_foreground_hwnd() == hwnd && enabled()
+        && point_uncovered()
+        && send_mouse(0, 0, MOUSEEVENTF_LEFTDOWN)
+    {
+        release.0 = true;
+        let deadline = std::time::Instant::now() + std::time::Duration::from_millis(hold_ms.clamp(1000, 15_000));
+        let mut result = Ok(());
+        while std::time::Instant::now() < deadline {
+            if !window_exists(hwnd) || get_foreground_hwnd() != hwnd || !enabled()
+                || client_rect_on_screen(hwnd) != Some(rect)
+                || !point_uncovered()
+                || !cursor_position().is_some_and(|(cx, cy)| (cx - x).abs() <= 4 && (cy - y).abs() <= 4)
+            {
+                result = Err("The hold was cancelled".into());
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(25));
+        }
+        result
+    } else { Err("Windows refused the hold".into()) };
+    if !release.release() { result = Err("Windows refused to release the hold".into()); }
+    if get_foreground_hwnd() == hwnd
+        && cursor_position().is_some_and(|(cx, cy)| (cx - x).abs() <= 4 && (cy - y).abs() <= 4)
+    {
+        if let Some((x, y)) = back { unsafe { SetCursorPos(x, y) }; }
+    }
+    result
+}
+
+/// Release also runs during unwinding if the cancellation callback panics.
+struct SecurityMouseRelease(bool);
+
+impl SecurityMouseRelease {
+    fn release(&mut self) -> bool {
+        if !self.0 { return true; }
+        for _ in 0..KEY_UP_ATTEMPTS {
+            if send_mouse(0, 0, MOUSEEVENTF_LEFTUP) { self.0 = false; return true; }
+            std::thread::sleep(std::time::Duration::from_millis(KEY_UP_RETRY_MS));
+        }
+        false
+    }
+}
+
+impl Drop for SecurityMouseRelease {
+    fn drop(&mut self) { let _ = self.release(); }
+}
+
 fn click_point_with_plan(
     hwnd: HWND,
     point: crate::AfkPoint,

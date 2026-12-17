@@ -23,6 +23,8 @@ mod nexus;
 mod platform;
 mod python;
 mod roblox_log;
+#[cfg(feature = "window-snapshot")]
+mod security_prompt;
 mod uninstall;
 #[cfg(target_os = "windows")]
 mod webview_recovery;
@@ -58,6 +60,8 @@ include!("commands/account_api.rs");
 include!("commands/account_helpers.rs");
 include!("commands/account_profile.rs");
 include!("commands/afk.rs");
+#[cfg(feature = "window-snapshot")]
+include!("commands/security_hold.rs");
 include!("commands/afk_point_picker.rs");
 include!("commands/agreements.rs");
 include!("commands/announcements.rs");
@@ -617,6 +621,8 @@ pub fn run() {
             let _ = (webview, payload);
         })
         .setup(|app| {
+            #[cfg(all(target_os = "windows", feature = "window-snapshot"))]
+            start_security_hold_loop(app.handle().clone());
             // Alt ID Manager: "Hide from recordings" holds from the first frame.
             if let Err(e) = fork_apply_capture_privacy(app.handle()) {
                 eprintln!("[privacy] {e}");

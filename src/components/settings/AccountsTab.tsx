@@ -155,6 +155,23 @@ export function AccountsTab({ s }: { s: UseSettingsReturn }) {
       />
 
       <Divider />
+      <SectionLabel>Player security prompt</SectionLabel>
+      <Toggle
+        label="Automatically hold the security button"
+        description="Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry."
+        checked={s.getBool("General", "AutoSecurityHold")}
+        onChange={(on) => s.setBool("General", "AutoSecurityHold", on)}
+      />
+      <NumberField
+        label="Security button hold time"
+        suffix="sec"
+        min={1}
+        max={15}
+        value={s.getNumber("General", "SecurityHoldSeconds", 8)}
+        onChange={(n) => s.setNumber("General", "SecurityHoldSeconds", Math.min(15, Math.max(1, Math.round(n))))}
+      />
+
+      <Divider />
       <SectionLabel>Login browser</SectionLabel>
       <Toggle
         label="Keep browser data between uses"
