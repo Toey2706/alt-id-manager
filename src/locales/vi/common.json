@@ -4728,5 +4728,12 @@
   "Recorded in": "Ghi tại",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "Chọn mục này nếu cửa sổ Roblox chiếm toàn bộ màn hình (toàn màn hình) khi bạn ghi. Không cần mở tài khoản nào: chọn tài khoản nào phát nó sau.",
   "Saved VIP links": "Liên kết VIP đã lưu",
-  "Saving a link here also adds this game to your Favorites.": "Lưu liên kết ở đây cũng sẽ thêm trò chơi này vào Yêu thích."
+  "Saving a link here also adds this game to your Favorites.": "Lưu liên kết ở đây cũng sẽ thêm trò chơi này vào Yêu thích.",
+  "Player security prompt": "Xác minh bảo mật trong Player",
+  "Automatically hold the security button": "Tự động giữ nút bảo mật",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "Thử nghiệm: nhận diện xác minh tiếng Anh Press and hold trong cửa sổ Roblox do ứng dụng này mở. Tạm đưa cửa sổ lên trước và giữ nút chuột. Chuyển cửa sổ sẽ hủy thao tác. Thử một lần cho mỗi xác minh; nếu vẫn hiện, hãy hoàn tất thủ công hoặc tắt rồi bật lại tùy chọn này.",
+  "Security button hold time": "Thời gian giữ nút bảo mật",
+  "Press-and-hold prompt detected; holding the button...": "Đã phát hiện xác minh nhấn giữ; đang giữ nút…",
+  "Press-and-hold stopped: {{reason}}": "Đã dừng giữ nút: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "Đã thả nút. Nếu xác minh vẫn hiện, hãy hoàn tất thủ công hoặc tắt rồi bật lại trợ giúp để thử lại."
 }

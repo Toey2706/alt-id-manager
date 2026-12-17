@@ -4728,5 +4728,12 @@
   "Recorded in": "บันทึกใน",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "เลือกข้อนี้ถ้าหน้าต่าง Roblox เต็มจอนั้น (เต็มหน้าจอ) ตอนที่คุณบันทึก ไม่ต้องเปิดบัญชีใดไว้: เลือกทีหลังว่าบัญชีไหนจะเล่น",
   "Saved VIP links": "ลิงก์ VIP ที่บันทึกไว้",
-  "Saving a link here also adds this game to your Favorites.": "การบันทึกลิงก์ที่นี่จะเพิ่มเกมนี้ลงในรายการโปรดด้วย"
+  "Saving a link here also adds this game to your Favorites.": "การบันทึกลิงก์ที่นี่จะเพิ่มเกมนี้ลงในรายการโปรดด้วย",
+  "Player security prompt": "หน้าตรวจสอบความปลอดภัยใน Player",
+  "Automatically hold the security button": "กดปุ่มยืนยันความปลอดภัยค้างให้อัตโนมัติ",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "ฟีเจอร์ทดลอง: ตรวจจับหน้า Press and hold ภาษาอังกฤษในหน้าต่าง Roblox ที่แอปนี้เปิด จะดึงหน้าต่างขึ้นมาชั่วคราวและกดเมาส์ค้าง การสลับหน้าต่างจะยกเลิก ลองครั้งเดียวต่อหน้าตรวจสอบ หากยังไม่ผ่าน ให้ทำเองหรือปิดแล้วเปิดตัวเลือกนี้เพื่อลองใหม่",
+  "Security button hold time": "เวลากดปุ่มยืนยันความปลอดภัยค้าง",
+  "Press-and-hold prompt detected; holding the button...": "พบหน้าตรวจสอบแบบกดค้าง กำลังกดปุ่มค้าง…",
+  "Press-and-hold stopped: {{reason}}": "หยุดกดค้าง: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "ปล่อยปุ่มแล้ว หากหน้าตรวจสอบยังอยู่ ให้ทำเองหรือปิดแล้วเปิดตัวช่วยเพื่อลองใหม่"
 }

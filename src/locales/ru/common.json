@@ -4728,5 +4728,12 @@
   "Recorded in": "Записано в",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "Выберите это, если окно Roblox занимало весь монитор (полноэкранный режим) во время записи. Открывать аккаунт не нужно: какие аккаунты её воспроизводят, выберете потом.",
   "Saved VIP links": "Сохранённые VIP-ссылки",
-  "Saving a link here also adds this game to your Favorites.": "Если сохранить ссылку здесь, игра также добавится в избранное."
+  "Saving a link here also adds this game to your Favorites.": "Если сохранить ссылку здесь, игра также добавится в избранное.",
+  "Player security prompt": "Проверка безопасности в Player",
+  "Automatically hold the security button": "Автоматически удерживать кнопку проверки",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "Экспериментальная функция: распознаёт английскую проверку Press and hold в окнах Roblox, открытых этим приложением. Временно активирует окно и удерживает кнопку мыши. Переключение окна отменяет действие. Одна попытка на проверку; если она осталась, завершите её вручную или выключите и снова включите помощник.",
+  "Security button hold time": "Время удержания кнопки проверки",
+  "Press-and-hold prompt detected; holding the button...": "Обнаружена проверка с удержанием; кнопка нажата…",
+  "Press-and-hold stopped: {{reason}}": "Удержание остановлено: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "Кнопка отпущена. Если проверка осталась, завершите её вручную или выключите и снова включите помощник."
 }

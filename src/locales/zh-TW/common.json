@@ -4728,5 +4728,12 @@
   "Recorded in": "錄製位置",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "如果錄製時 Roblox 視窗佔滿了該螢幕（全螢幕），請選這個。不需要開啟任何帳號：之後再選擇由哪些帳號播放。",
   "Saved VIP links": "已儲存的 VIP 連結",
-  "Saving a link here also adds this game to your Favorites.": "在這裡儲存連結也會把這個遊戲加入收藏。"
+  "Saving a link here also adds this game to your Favorites.": "在這裡儲存連結也會把這個遊戲加入收藏。",
+  "Player security prompt": "Player 安全驗證",
+  "Automatically hold the security button": "自動按住安全驗證按鈕",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "實驗功能：辨識由此應用程式開啟的 Roblox 視窗中的英文 Press and hold 驗證。會暫時啟用視窗並按住滑鼠按鈕。切換視窗會取消操作。每次驗證只嘗試一次；若驗證仍在，請手動完成，或關閉此選項後重新開啟。",
+  "Security button hold time": "安全驗證按鈕按住時間",
+  "Press-and-hold prompt detected; holding the button...": "偵測到按住按鈕驗證；正在按住按鈕…",
+  "Press-and-hold stopped: {{reason}}": "已停止按住按鈕：{{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "已放開按鈕。如果驗證仍在，請手動完成，或關閉助手後重新開啟以重試。"
 }

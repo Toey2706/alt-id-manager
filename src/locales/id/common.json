@@ -4728,5 +4728,12 @@
   "Recorded in": "Direkam di",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "Pilih ini jika jendela Roblox memenuhi seluruh monitor (layar penuh) saat kamu merekam. Tidak perlu ada akun yang terbuka: pilih akun mana yang memutarnya nanti.",
   "Saved VIP links": "Tautan VIP tersimpan",
-  "Saving a link here also adds this game to your Favorites.": "Menyimpan tautan di sini juga menambahkan game ini ke Favorit kamu."
+  "Saving a link here also adds this game to your Favorites.": "Menyimpan tautan di sini juga menambahkan game ini ke Favorit kamu.",
+  "Player security prompt": "Verifikasi keamanan Player",
+  "Automatically hold the security button": "Tahan tombol keamanan secara otomatis",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "Eksperimental: mengenali verifikasi berbahasa Inggris Press and hold di jendela Roblox yang dibuka aplikasi ini. Mengaktifkan jendela sementara dan menahan tombol mouse. Berpindah jendela membatalkannya. Mencoba sekali per verifikasi; jika tetap muncul, selesaikan manual atau matikan lalu nyalakan opsi ini.",
+  "Security button hold time": "Durasi menahan tombol keamanan",
+  "Press-and-hold prompt detected; holding the button...": "Verifikasi tekan dan tahan terdeteksi; sedang menahan tombol…",
+  "Press-and-hold stopped: {{reason}}": "Penahanan dihentikan: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "Tombol dilepas. Jika verifikasi tetap muncul, selesaikan manual atau matikan lalu nyalakan bantuan untuk mencoba lagi."
 }

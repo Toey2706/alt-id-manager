@@ -4728,5 +4728,12 @@
   "Recorded in": "녹화한 곳",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "녹화할 때 Roblox 창이 모니터 전체(전체 화면)를 채웠다면 이것을 고르세요. 계정을 열어 둘 필요는 없습니다. 재생할 계정은 나중에 고르면 됩니다.",
   "Saved VIP links": "저장한 VIP 링크",
-  "Saving a link here also adds this game to your Favorites.": "여기에 링크를 저장하면 이 게임도 즐겨찾기에 추가됩니다."
+  "Saving a link here also adds this game to your Favorites.": "여기에 링크를 저장하면 이 게임도 즐겨찾기에 추가됩니다.",
+  "Player security prompt": "Player 보안 확인",
+  "Automatically hold the security button": "보안 버튼 자동으로 길게 누르기",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "실험 기능: 이 앱에서 연 Roblox 창의 영어 Press and hold 확인을 인식합니다. 일시적으로 창을 활성화하고 마우스 버튼을 길게 누릅니다. 창을 전환하면 취소됩니다. 확인마다 한 번 시도하며, 확인이 남으면 직접 완료하거나 이 옵션을 껐다가 다시 켜세요.",
+  "Security button hold time": "보안 버튼 누르기 시간",
+  "Press-and-hold prompt detected; holding the button...": "길게 누르기 확인을 감지했습니다. 버튼을 누르는 중…",
+  "Press-and-hold stopped: {{reason}}": "길게 누르기 중지: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "버튼을 놓았습니다. 확인이 남으면 직접 완료하거나 도우미를 껐다가 다시 켜서 재시도하세요."
 }

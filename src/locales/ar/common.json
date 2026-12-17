@@ -4728,5 +4728,12 @@
   "Recorded in": "سُجّل في",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "اختر هذا إذا كانت نافذة Roblox تملأ الشاشة بالكامل أثناء التسجيل. لا حاجة لفتح أي حساب: اختر لاحقًا الحسابات التي تشغّله.",
   "Saved VIP links": "روابط VIP المحفوظة",
-  "Saving a link here also adds this game to your Favorites.": "حفظ رابط هنا يضيف هذه اللعبة أيضًا إلى المفضلة."
+  "Saving a link here also adds this game to your Favorites.": "حفظ رابط هنا يضيف هذه اللعبة أيضًا إلى المفضلة.",
+  "Player security prompt": "التحقق الأمني في Player",
+  "Automatically hold the security button": "الضغط المطول على زر الأمان تلقائيًا",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "تجريبي: يتعرف على تحقق Press and hold باللغة الإنجليزية في نوافذ Roblox التي يفتحها هذا التطبيق. ينشط النافذة مؤقتًا ويضغط مطولًا على زر الفأرة. يؤدي تبديل النافذة إلى الإلغاء. يحاول مرة واحدة لكل تحقق؛ إن استمر، أكمله يدويًا أو أوقف الخيار ثم شغله.",
+  "Security button hold time": "مدة الضغط المطول على زر الأمان",
+  "Press-and-hold prompt detected; holding the button...": "تم اكتشاف تحقق بالضغط المطول؛ جارٍ الضغط على الزر…",
+  "Press-and-hold stopped: {{reason}}": "توقف الضغط المطول: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "تم تحرير الزر. إذا استمر التحقق، أكمله يدويًا أو أوقف المساعد ثم شغله لإعادة المحاولة."
 }

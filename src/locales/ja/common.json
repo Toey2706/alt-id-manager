@@ -4728,5 +4728,12 @@
   "Recorded in": "録画した場所",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "録画中に Roblox のウィンドウがモニター全体（全画面）だった場合に選びます。アカウントを開いておく必要はありません。再生するアカウントは後で選べます。",
   "Saved VIP links": "保存した VIP リンク",
-  "Saving a link here also adds this game to your Favorites.": "ここにリンクを保存すると、このゲームもお気に入りに追加されます。"
+  "Saving a link here also adds this game to your Favorites.": "ここにリンクを保存すると、このゲームもお気に入りに追加されます。",
+  "Player security prompt": "Player のセキュリティ確認",
+  "Automatically hold the security button": "セキュリティボタンを自動で長押し",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "試験機能：このアプリで開いた Roblox ウィンドウ内の英語の Press and hold 確認を認識します。一時的にウィンドウを前面に出し、マウスボタンを長押しします。ウィンドウを切り替えると中止します。確認ごとに一度だけ試行します。確認が残る場合は手動で完了するか、この設定をオフにしてから再度オンにしてください。",
+  "Security button hold time": "セキュリティボタンの長押し時間",
+  "Press-and-hold prompt detected; holding the button...": "長押し確認を検出しました。ボタンを長押ししています…",
+  "Press-and-hold stopped: {{reason}}": "長押しを停止しました：{{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "ボタンを離しました。確認が残る場合は手動で完了するか、補助機能をオフにしてから再度オンにしてください。"
 }

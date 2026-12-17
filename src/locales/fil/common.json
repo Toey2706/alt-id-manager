@@ -4728,5 +4728,12 @@
   "Recorded in": "Ni-record sa",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "Piliin ito kung sakop ng Roblox window ang buong monitor (full screen) habang nagre-record ka. Hindi kailangang may bukas na account: piliin pagkatapos kung aling mga account ang magpe-play nito.",
   "Saved VIP links": "Mga naka-save na VIP link",
-  "Saving a link here also adds this game to your Favorites.": "Ang pag-save ng link dito ay idadagdag din ang larong ito sa iyong Favorites."
+  "Saving a link here also adds this game to your Favorites.": "Ang pag-save ng link dito ay idadagdag din ang larong ito sa iyong Favorites.",
+  "Player security prompt": "Pagpapatunay ng seguridad sa Player",
+  "Automatically hold the security button": "Awtomatikong pindutin nang matagal ang security button",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "Pang-eksperimento: kinikilala ang English na Press and hold sa mga Roblox window na binuksan ng app na ito. Pansamantalang inilalagay sa harap ang window at pinipindot nang matagal ang mouse. Kinakansela kapag lumipat ng window. Isang pagsubok bawat pagpapatunay; kung nananatili, tapusin nang manu-mano o i-off at i-on muli ang opsyong ito.",
+  "Security button hold time": "Tagal ng pagpindot sa security button",
+  "Press-and-hold prompt detected; holding the button...": "May nakitang pagpapatunay na pindutin nang matagal; pinipindot ang button…",
+  "Press-and-hold stopped: {{reason}}": "Itinigil ang matagal na pagpindot: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "Binitawan ang button. Kung nananatili ang pagpapatunay, tapusin nang manu-mano o i-off at i-on muli ang katulong para subukan ulit."
 }

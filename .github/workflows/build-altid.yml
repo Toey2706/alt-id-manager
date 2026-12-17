@@ -24,9 +24,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
         with:
           toolchain: "1.93.0"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          workspaces: "src-tauri -> target"
+          shared-key: altid-windows-msvc
       - run: bun install --frozen-lockfile
       - name: Test settings and updater
-        run: bun run test src/components/settings/settingsHelp.test.tsx src/fork/forkUpdater.test.tsx
+        run: bun run test src/components/settings/settingsHelp.test.tsx src/fork/forkUpdater.test.tsx src/i18n/locales.test.ts
       - name: Test prompt recognition
         shell: pwsh
         run: |

@@ -4728,5 +4728,12 @@
   "Recorded in": "यहाँ रिकॉर्ड किया",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "इसे चुनें अगर रिकॉर्ड करते समय Roblox विंडो पूरे मॉनिटर पर थी (फ़ुल स्क्रीन)। कोई अकाउंट खुला होना ज़रूरी नहीं: बाद में चुनें कि कौन-से अकाउंट इसे चलाएँगे।",
   "Saved VIP links": "सेव हुए VIP लिंक",
-  "Saving a link here also adds this game to your Favorites.": "यहाँ लिंक सहेजने से यह गेम आपके पसंदीदा में भी जुड़ जाता है।"
+  "Saving a link here also adds this game to your Favorites.": "यहाँ लिंक सहेजने से यह गेम आपके पसंदीदा में भी जुड़ जाता है।",
+  "Player security prompt": "Player सुरक्षा सत्यापन",
+  "Automatically hold the security button": "सुरक्षा बटन अपने आप दबाकर रखें",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "प्रयोगात्मक: इस ऐप से खुली Roblox विंडो में अंग्रेज़ी Press and hold सत्यापन पहचानता है। थोड़ी देर के लिए विंडो सामने लाकर माउस बटन दबाए रखता है। विंडो बदलने पर रद्द हो जाता है। हर सत्यापन पर एक प्रयास; यदि यह बना रहे तो स्वयं पूरा करें या विकल्प बंद करके दोबारा चालू करें।",
+  "Security button hold time": "सुरक्षा बटन दबाए रखने का समय",
+  "Press-and-hold prompt detected; holding the button...": "दबाकर रखने वाला सत्यापन मिला; बटन दबाया जा रहा है…",
+  "Press-and-hold stopped: {{reason}}": "दबाकर रखना रोका गया: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "बटन छोड़ दिया गया। सत्यापन बना रहे तो स्वयं पूरा करें या सहायक बंद करके दोबारा चालू करें।"
 }

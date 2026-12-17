@@ -4728,5 +4728,12 @@
   "Recorded in": "Enregistré dans",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "Choisissez ceci si la fenêtre Roblox occupait tout l'écran (plein écran) pendant l'enregistrement. Aucun compte n'a besoin d'être ouvert : choisissez ensuite quels comptes la jouent.",
   "Saved VIP links": "Liens VIP enregistrés",
-  "Saving a link here also adds this game to your Favorites.": "Enregistrer un lien ici ajoute aussi ce jeu à vos favoris."
+  "Saving a link here also adds this game to your Favorites.": "Enregistrer un lien ici ajoute aussi ce jeu à vos favoris.",
+  "Player security prompt": "Vérification de sécurité du Player",
+  "Automatically hold the security button": "Maintenir automatiquement le bouton de sécurité",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "Expérimental : reconnaît la vérification anglaise Press and hold dans les fenêtres Roblox ouvertes par cette application. Active temporairement la fenêtre et maintient le bouton de la souris. Changer de fenêtre annule. Un essai par vérification ; si elle reste, terminez manuellement ou désactivez puis réactivez cette option.",
+  "Security button hold time": "Durée de maintien du bouton de sécurité",
+  "Press-and-hold prompt detected; holding the button...": "Vérification par appui prolongé détectée ; maintien du bouton…",
+  "Press-and-hold stopped: {{reason}}": "Appui prolongé arrêté : {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "Bouton relâché. Si la vérification reste, terminez manuellement ou désactivez puis réactivez l’assistant pour réessayer."
 }

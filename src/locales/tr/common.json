@@ -4728,5 +4728,12 @@
   "Recorded in": "Kaydedildiği yer",
   "Pick this when the Roblox window filled that monitor (full screen) while you recorded. No account needs to be open: choose which accounts play it afterwards.": "Kayıt sırasında Roblox penceresi tüm monitörü kaplıyorsa (tam ekran) bunu seç. Hiçbir hesabın açık olması gerekmez: hangi hesapların oynatacağını sonra seçersin.",
   "Saved VIP links": "Kayıtlı VIP bağlantıları",
-  "Saving a link here also adds this game to your Favorites.": "Buraya bir bağlantı kaydetmek bu oyunu Favorilerine de ekler."
+  "Saving a link here also adds this game to your Favorites.": "Buraya bir bağlantı kaydetmek bu oyunu Favorilerine de ekler.",
+  "Player security prompt": "Player güvenlik doğrulaması",
+  "Automatically hold the security button": "Güvenlik düğmesini otomatik basılı tut",
+  "Experimental: recognizes the English Press and hold prompt in Roblox windows opened by this app. Temporarily takes focus and holds the mouse. Switching windows cancels it. Tries once per prompt; if it remains, finish manually or turn this off and on to retry.": "Deneysel: bu uygulamanın açtığı Roblox pencerelerindeki İngilizce Press and hold doğrulamasını tanır. Pencereyi geçici olarak öne getirir ve fare düğmesini basılı tutar. Pencere değiştirmek iptal eder. Her doğrulamada bir kez dener; devam ederse elle tamamlayın veya seçeneği kapatıp açın.",
+  "Security button hold time": "Güvenlik düğmesini basılı tutma süresi",
+  "Press-and-hold prompt detected; holding the button...": "Basılı tutma doğrulaması algılandı; düğme basılı tutuluyor…",
+  "Press-and-hold stopped: {{reason}}": "Basılı tutma durduruldu: {{reason}}",
+  "Hold released. If verification remains, finish it manually or toggle the helper off and on to retry.": "Düğme bırakıldı. Doğrulama devam ederse elle tamamlayın veya yardımcıyı kapatıp açarak tekrar deneyin."
 }
