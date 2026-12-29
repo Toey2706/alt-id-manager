@@ -30,7 +30,11 @@ jobs:
           shared-key: altid-windows-msvc
       - run: bun install --frozen-lockfile
       - name: Test settings and updater
-        run: bun run test src/components/settings/settingsHelp.test.tsx src/fork/forkUpdater.test.tsx src/i18n/locales.test.ts src/components/window-management/WindowSizeSection.fork.test.tsx src/components/pages/WindowManagementPage.test.tsx src/components/pages/WindowManagementPage.free.test.tsx
+        run: bun run test src/components/settings/settingsHelp.test.tsx src/fork/forkUpdater.test.tsx src/i18n/locales.test.ts
+      - name: Test window sizing in upstream editions and the fork
+        env:
+          VITE_FORK_FEATURES: "false"
+        run: bun run test src/components/window-management/WindowSizeSection.fork.test.tsx src/components/pages/WindowManagementPage.test.tsx src/components/pages/WindowManagementPage.free.test.tsx
       - name: Test prompt recognition
         shell: pwsh
         run: |
