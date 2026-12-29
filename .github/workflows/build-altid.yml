@@ -30,7 +30,7 @@ jobs:
           shared-key: altid-windows-msvc
       - run: bun install --frozen-lockfile
       - name: Test settings and updater
-        run: bun run test src/components/settings/settingsHelp.test.tsx src/fork/forkUpdater.test.tsx src/i18n/locales.test.ts
+        run: bun run test src/components/settings/settingsHelp.test.tsx src/fork/forkUpdater.test.tsx src/i18n/locales.test.ts src/components/window-management/WindowSizeSection.fork.test.tsx src/components/pages/WindowManagementPage.test.tsx src/components/pages/WindowManagementPage.free.test.tsx
       - name: Test prompt recognition
         shell: pwsh
         run: |
@@ -38,6 +38,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "$env:RUNNER_TEMP/security-tests.exe"
           exit $LASTEXITCODE
+      - name: Check Rust tests compile
+        working-directory: src-tauri
+        run: cargo check --tests --no-default-features --features standard,altid
       - name: Build Windows MSVC installer
         shell: pwsh
         run: |

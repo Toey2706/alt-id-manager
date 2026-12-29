@@ -1,7 +1,7 @@
 {
   "productName": "Alt ID Manager",
   "mainBinaryName": "alt-id-manager",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "identifier": "local.altidmanager.app",
   "app": {
     "windows": [

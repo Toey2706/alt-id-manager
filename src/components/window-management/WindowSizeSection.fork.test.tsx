@@ -25,6 +25,19 @@ function access(values: Record<string, string>) {
 }
 
 describe("Best size for each monitor in Alt ID Manager", () => {
+  it("saves a 200 pixel size instead of clamping it to the former minimum", async () => {
+    setStore({});
+    const s = access({ OverrideClientWindowSize: "true", ClientWindowWidth: "320", ClientWindowHeight: "240" });
+    render(<WindowSizeSection s={s as never} isWindows />);
+    for (const [label, key] of [["Window Width", "ClientWindowWidth"], ["Window Height", "ClientWindowHeight"]]) {
+      const input = screen.getByLabelText(label);
+      await userEvent.clear(input);
+      await userEvent.type(input, "200");
+      await userEvent.tab();
+      expect(s.setNumber).toHaveBeenLastCalledWith("General", key, 200);
+    }
+  });
+
   it("is a real switch that saves GridAutoFit, and turns off width and height", async () => {
     setStore({});
     const s = access({ GridAutoFit: "true", OverrideClientWindowSize: "true" });

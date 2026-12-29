@@ -289,7 +289,7 @@ pub(crate) fn parse_account_client_overrides(fields: &HashMap<String, String>) -
             get("ClientOverrideWindowWidth").and_then(|v| v.parse::<u32>().ok()),
             get("ClientOverrideWindowHeight").and_then(|v| v.parse::<u32>().ok()),
         ) {
-            (Some(w), Some(h)) if w >= 320 && h >= 240 => Some((w.min(7680), h.min(4320))),
+            (Some(w), Some(h)) if w >= 200 && h >= 200 => Some((w.min(7680), h.min(4320))),
             _ => None,
         }
     };
@@ -383,7 +383,7 @@ impl ClientWindowPlan {
 
 /// O piso que `rewrite_global_basic_settings` aplica ao `StartScreenSize`: o
 /// tamanho imposto na janela é o mesmo que o XML recebeu.
-const MIN_CLIENT_WINDOW: (u32, u32) = (320, 240);
+const MIN_CLIENT_WINDOW: (u32, u32) = (200, 200);
 
 pub(crate) fn client_window_plan(inputs: ClientWindowInputs) -> ClientWindowPlan {
     // Tela cheia e começar minimizado são pedidos do usuário que mexer na
@@ -657,7 +657,11 @@ pub(crate) fn spawn_client_window_enforcement(
                 continue;
             }
             let outcome = match chosen {
-                Some(rect) => windows::hold_window_rect(hwnd, rect, grid_style.small_cells()),
+                Some(rect) => windows::hold_window_rect(
+                    hwnd,
+                    rect,
+                    grid_style.small_cells() || windows::requests_tiny_window(plan.size),
+                ),
                 None if plan.grid => {
                     let request = {
                         let settings = app.state::<SettingsStore>();
@@ -3601,7 +3605,7 @@ mod client_window_plan_tests {
             window_size: Some((100, 50)),
             ..inputs()
         });
-        assert_eq!(plan.size, Some((320, 240)));
+        assert_eq!(plan.size, Some((200, 200)));
     }
 
     #[test]

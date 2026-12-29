@@ -233,7 +233,7 @@ fn rewrite_global_basic_settings(
         upsert_scalar_property(&mut props, "bool", "StartMaximized", max);
     }
     if let Some((width, height)) = window_size.filter(|_| !opens_maximized) {
-        upsert_vector2_property(&mut props, "StartScreenSize", width.max(320), height.max(240));
+        upsert_vector2_property(&mut props, "StartScreenSize", width.max(200), height.max(200));
     }
 
     let mut out = String::with_capacity(xml.len() + props.len());
@@ -1586,6 +1586,15 @@ mod win_client_settings_tests {
                 .expect("bloco UserGameSettings");
         assert!(out.contains("<bool name=\"Fullscreen\">false</bool>"));
         assert!(out.contains("<bool name=\"StartMaximized\">false</bool>"));
+    }
+
+    #[test]
+    fn tiny_window_size_is_preserved_and_invalid_sizes_use_the_grid_floor() {
+        for size in [(200, 200), (100, 50)] {
+            let out = rewrite_global_basic_settings(SAMPLE_XML, None, None, None, None, Some(size), false)
+                .expect("UserGameSettings block");
+            assert_eq!(screen_size(&out), (200, 200));
+        }
     }
 
     #[test]

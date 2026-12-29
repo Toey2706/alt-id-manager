@@ -864,10 +864,6 @@ fn learn_size_semantics(
     }
 }
 
-fn move_to(hwnd: HWND, current: (i32, i32, i32, i32), target: (i32, i32, i32, i32)) -> WindowEnforcement {
-    move_to_with(hwnd, current, target, false)
-}
-
 /// `allow_small`: ver `grid_swp_flags`.
 fn move_to_with(
     hwnd: HWND,
@@ -897,7 +893,13 @@ pub fn enforce_client_window(
         learn_size_semantics(size, current, client);
     }
     let target = client_window_target(current, client, size, saved_rect, learned_size_semantics());
-    move_to(hwnd, current, target)
+    move_to_with(hwnd, current, target, requests_tiny_window(size))
+}
+
+/// Explicit sizes below the former app floor must use the existing small-window
+/// placement flags, including outside the grid and on subsequent enforcement.
+pub fn requests_tiny_window(size: Option<(u32, u32)>) -> bool {
+    size.is_some_and(|(w, h)| w < 320 || h < 240)
 }
 
 /// Devolve a janela ao retângulo já escolhido, se o cliente a tiver mexido.
@@ -2238,7 +2240,7 @@ pub fn place_in_grid(
     }
     // A grade só é chamada para clientes que o app abriu. A moldura sai antes
     // de medir: sem ela a janela inteira é área útil.
-    let small = request.style.small_cells();
+    let small = request.style.small_cells() || requests_tiny_window(size);
     let (current, client) = if request.style.borderless {
         make_borderless(hwnd, pid);
         match movable_window(hwnd) {
@@ -2471,7 +2473,7 @@ fn arrange_roblox_grid_locked(
         grid_windows(list_roblox_windows(), minimized)
             .into_iter()
             .partition(|w| excluded_pids.contains(&w.pid));
-    let mut small = style.small_cells();
+    let mut small = style.small_cells() || requests_tiny_window(size);
     let blockers: Vec<(i32, i32, i32, i32)> = excluded.iter().map(|w| (w.x, w.y, w.w, w.h)).collect();
     if wins.is_empty() {
         return Err("Nenhuma janela de Roblox aberta foi encontrada.".to_string());
@@ -3193,6 +3195,15 @@ mod win_grid_auto_fit_tests {
         let style = GridWindowStyle { allow_small: false, borderless: false, auto_fit: true, align: GridAlign::Start };
         assert!(style.small_cells());
         assert!(!GridWindowStyle::default().small_cells());
+    }
+
+    #[test]
+    fn explicit_tiny_sizes_use_small_window_placement_without_the_grid_toggle() {
+        assert!(requests_tiny_window(Some((200, 200))));
+        assert!(requests_tiny_window(Some((200, 720))));
+        assert!(requests_tiny_window(Some((1280, 200))));
+        assert!(!requests_tiny_window(Some((320, 240))));
+        assert!(!requests_tiny_window(None));
     }
 }
 

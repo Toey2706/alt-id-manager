@@ -116,7 +116,7 @@ export function WindowSizeSection({ s, isWindows }: { s: SettingsAccess; isWindo
         value={s.getNumber("General", generalKey(profile, "ClientWindowWidth"), 1280)}
         onChange={(v) => s.setNumber("General", generalKey(profile, "ClientWindowWidth"), v)}
         suffix="px"
-        min={320}
+        min={200}
         max={7680}
         disabled={sizeDisabledReason !== undefined}
         description={sizeDisabledReason}
@@ -126,7 +126,7 @@ export function WindowSizeSection({ s, isWindows }: { s: SettingsAccess; isWindo
         value={s.getNumber("General", generalKey(profile, "ClientWindowHeight"), 720)}
         onChange={(v) => s.setNumber("General", generalKey(profile, "ClientWindowHeight"), v)}
         suffix="px"
-        min={240}
+        min={200}
         max={4320}
         disabled={sizeDisabledReason !== undefined}
         description={sizeDisabledReason}
